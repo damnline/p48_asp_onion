@@ -1,0 +1,11 @@
+dotnet new sln -n ShopApi                                                               
+dotnet new classlib -n ShopApi.Domain                                                                
+dotnet new classlib -n ShopApi.Application                                                         
+dotnet new classlib -n ShopApi.Infrastructure                                                     
+dotnet new webapi -n ShopApi.WebApi --use-controllers
+
+dotnet sln add ShopApi.Domain ShopApi.Application ShopApi.Infrastructure ShopApi.WebApi
+
+dotnet add ShopApi.Application reference ShopApi.Domain
+dotnet add ShopApi.Infrastructure reference ShopApi.Application
+dotnet add ShopApi.WebApi reference ShopApi.Application ShopApi.Infrastructure
