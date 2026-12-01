@@ -1,4 +1,8 @@
 
+using ShopApi.Application;
+using ShopApi.Infrastructure;
+using ShopApi.Infrastructure.Security;
+
 namespace ShopApi.WebApi;
 
 public class Program
@@ -8,7 +12,12 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
+
         // Add services to the container.
+        builder.Services.AddApplication()
+            .AddInfrastructure(builder.Configuration);
+
+        builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
 
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
