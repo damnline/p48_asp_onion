@@ -9,3 +9,10 @@ dotnet sln add ShopApi.Domain ShopApi.Application ShopApi.Infrastructure ShopApi
 dotnet add ShopApi.Application reference ShopApi.Domain
 dotnet add ShopApi.Infrastructure reference ShopApi.Application
 dotnet add ShopApi.WebApi reference ShopApi.Application ShopApi.Infrastructure
+
+dotnet add ShopApi.Application package MediatR
+dotnet add ShopApi.Application package FluentValidation.DependencyInjectionExtensions
+dotnet add ShopApi.Application package Microsoft.EntityFrameworkCore --version 10.0.0
+
+
+dotnet add ShopApi.Infrastructure package System.IdentityModel.Tokens.Jwt
